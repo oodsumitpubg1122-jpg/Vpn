@@ -1,0 +1,25 @@
+name: Debug GitHub Actions Runner
+
+on: 
+  workflow_dispatch: # อนุญาตให้กดรันแบบ Manual ได้จากหน้า Actions
+
+jobs:
+  debug_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ขั้นตอนสำหรับการ Setup สิ่งที่คุณต้องการทดสอบ
+      - name: Setup Node.js (ตัวอย่าง)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # เปิด tmate session เพื่อให้เราสามารถ SSH เข้าไปในเครื่องได้
+      - name: Setup tmate session for debugging
+        uses: mxschmitt/action-tmate@v3
+        with:
+          limit-access-to-actor: true # แนะนำให้เปิดเพื่อความปลอดภัย ให้เข้าได้เฉพาะผู้รัน workflow
+          
